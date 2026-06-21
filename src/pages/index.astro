@@ -1,0 +1,128 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { Code, LinkButton } from "@astrojs/starlight/components";
+import TowerKit from "@/assets/media/towerkit.png";
+import Fountain from "@/assets/media/fountain.png";
+import PageSection from "@/components/PageSection.astro";
+
+const EXAMPLE_CODE = `
+const Conveyor = std.Mechanic {
+	name = "Conveyor",
+	instanceType = std.isA.BasePart(),
+	Speed = std.Attribute("Speed", std.gt.positiveNumber, 0),
+}
+
+function Conveyor.onPreSimulation(self, level)
+	for _, conveyor in level:getMechanics(self) do
+		const instance = conveyor.instance
+		const speed = conveyor:Speed()
+		const lookVector = instance.CFrame.LookVector
+		const velocity = lookVector * speed
+		instance.AssemblyLinearVelocity = velocity
+	end
+end`;
+---
+
+<StarlightPage
+	frontmatter={{
+		title: "Build Awesome Towers",
+		description: "Everything you need to build and share awesome towers",
+		template: "splash",
+		hero: {
+			tagline: "Everything you need to build and share awesome towers",
+			actions: [
+				{
+					text: "Get Started",
+					link: "/getting-started",
+					icon: "right-arrow",
+				},
+				{
+					text: "GitHub",
+					link: "https://github.com/welcomestohell",
+					icon: "external",
+					variant: "minimal",
+				},
+			],
+		},
+	}}
+>
+	<img
+		src={TowerKit.src}
+		alt="Top-down view of Welcome To Hell's Tower Kit"
+		class="towerkit w-full"
+	/>
+
+	<br />
+
+	<PageSection>
+		<h2>Fully Featured</h2>
+		<p>
+			Ditch the limitations of Eternal Towers of Hell. Welcome To Hell
+			provides a massive, fully unrestricted set of game Mechanics, each
+			packed with a plethora of configuration attributes and sensible
+			defaults so you can build precisely what you want.
+		</p>
+		<img
+			src={Fountain.src}
+			alt="Tower fountain (placeholder)"
+			slot="thumbnail"
+		/>
+	</PageSection>
+
+	<PageSection flip>
+		<h2>Comprehensive Support</h2>
+		<p>
+			Welcome To Hell ships with an ingame Debugger and the powerful Epoch
+			Roblox Studio plugin, alongside high quality documentation and video
+			tutorials. Together; testing, diagnosing, and building towers has
+			never been easier.
+		</p>
+		<img
+			src={Fountain.src}
+			alt="Tower fountain (placeholder)"
+			slot="thumbnail"
+		/>
+	</PageSection>
+
+	<PageSection>
+		<h2>Delightful to Code</h2>
+		<p>
+			Welcome To Hell features a rich standard library perfected from the
+			design of previous games. Builders are free to write custom tower
+			scripts with a delightful Mechanic API alongside effortless
+			attributes, activation, and animation, to name a few. Oh, and it’s
+			open source.
+		</p>
+		<Code code={EXAMPLE_CODE} lang="luau" slot="thumbnail" />
+	</PageSection>
+
+	<div
+		class="flex flex-col items-center justify-center py-32 bg-gray-800 rounded-2xl"
+	>
+		<h2>Can we tempt you?</h2>
+		<LinkButton
+			href="/getting-started"
+			icon="right-arrow"
+			variant="primary"
+		>
+			Get Started
+		</LinkButton>
+	</div>
+</StarlightPage>
+
+<style>
+	.towerkit {
+		transform: perspective(50rem) rotateX(15deg);
+		animation: towerkit-animation linear;
+		animation-timeline: scroll();
+	}
+
+	@keyframes towerkit-animation {
+		0% {
+			transform: perspective(50rem) rotateX(15deg);
+		}
+		100% {
+			transform: perspective(50rem) rotateX(0deg);
+		}
+	}
+</style>

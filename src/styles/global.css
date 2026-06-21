@@ -1,0 +1,126 @@
+@layer base, starlight, theme, components, utilities;
+
+@import "@astrojs/starlight-tailwind";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+	--font-sans: "Titillium Web";
+	--font-mono: "IBM Plex Mono";
+
+	--color-accent-hue: 5deg;
+	--color-accent-sat: 20%;
+	--color-accent-100: hsl(
+		var(--color-accent-hue),
+		var(--color-accent-sat),
+		90%
+	);
+	--color-accent-200: hsl(
+		var(--color-accent-hue),
+		var(--color-accent-sat),
+		80%
+	);
+	--color-accent-300: hsl(
+		var(--color-accent-hue),
+		var(--color-accent-sat),
+		75%
+	);
+	--color-accent-400: hsl(
+		var(--color-accent-hue),
+		var(--color-accent-sat),
+		70%
+	);
+	--color-accent-500: hsl(
+		var(--color-accent-hue),
+		var(--color-accent-sat),
+		65%
+	);
+	--color-accent-600: hsl(
+		var(--color-accent-hue),
+		var(--color-accent-sat),
+		40%
+	);
+	--color-accent-900: hsl(
+		var(--color-accent-hue),
+		var(--color-accent-sat),
+		18%
+	);
+	--color-accent-950: hsl(
+		var(--color-accent-hue),
+		var(--color-accent-sat),
+		10%
+	);
+
+	--color-gray-hue: 5deg;
+	--color-gray-sat: 40%;
+	--color-gray-100: hsl(var(--color-gray-hue), var(--color-gray-sat), 95%);
+	--color-gray-200: hsl(var(--color-gray-hue), var(--color-gray-sat), 85%);
+	--color-gray-300: hsl(var(--color-gray-hue), var(--color-gray-sat), 70%);
+	--color-gray-400: hsl(var(--color-gray-hue), var(--color-gray-sat), 55%);
+	--color-gray-500: hsl(var(--color-gray-hue), var(--color-gray-sat), 40%);
+	--color-gray-700: hsl(var(--color-gray-hue), var(--color-gray-sat), 25%);
+	--color-gray-800: hsl(var(--color-gray-hue), var(--color-gray-sat), 16%);
+	--color-gray-900: hsl(var(--color-gray-hue), var(--color-gray-sat), 7.5%);
+	--color-gray-950: hsl(var(--color-gray-hue), var(--color-gray-sat), 5%);
+}
+
+@layer theme {
+	.sl-link-button {
+		@apply px-3 py-2 rounded-md font-semibold;
+
+		&.primary {
+			@apply bg-accent-100 border-none;
+		}
+	}
+
+	header.header {
+		@apply bg-gray-950 backdrop-blur-sm border-gray-800;
+	}
+
+	p {
+		/*@apply text-accent-300;*/
+	}
+
+	/* Hero page */
+	.hero {
+		@apply pt-24 p-12 flex;
+
+		h1 {
+			@apply font-black;
+		}
+
+		.tagline {
+			@apply mb-4;
+		}
+
+		&,
+		& > .stack,
+		& > .stack > .copy {
+			@apply flex items-center justify-center gap-0 text-center;
+		}
+
+		& .actions {
+			@apply gap-1.5;
+		}
+	}
+
+	.content-panel {
+		position: relative;
+	}
+
+	.content-panel::before {
+		content: "";
+		display: block;
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100vh;
+		background: linear-gradient(var(--color-gray-950), transparent);
+		mask-image: url("../assets/media/star-tileset.png");
+		mask-size: 10rem;
+		mask-position: top center;
+		opacity: 50%;
+		z-index: -1;
+	}
+}

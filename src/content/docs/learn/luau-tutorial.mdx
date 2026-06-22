@@ -1,0 +1,156 @@
+---
+title: Luau Tutorial
+description: A rundown on Luau, the programming language used in Roblox and Welcome TO Hell.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Luau is the programming language used by Roblox and Welcome To Hell. Luau is an
+easy language to learn, but difficult to master. In this tutorial, we'll go over
+the basics of Luau, and how to use it.
+
+For this tutorial, we are going to test your program using
+[Luau's official playground](https://play.luau.org/#N4IgbiBcBMA0IGMohPAzlUB7ADgFwEsBbAgLwENCsA7AGQFMx6AbKORLInA5+gJwBK9IuT4BrDJDx8ArvQC+8oA).
+This is a great place to try the language out.
+
+<Aside type="tip" title="Luau is ubiquitous!">
+	Games on Roblox, including Welcome To Hell, are written in Luau. Many games
+	like Welcome To Hell use Luau for both game scripts *and* configuration,
+	such as for game Mechanics.
+
+	It's important to get a grasp on Luau!
+</Aside>
+
+## Your First Program
+
+First, let's start with a very, very simple program. Type this into the
+playground, then press the blue Run button:
+
+```luau title="main.luau"
+print("Hello, Welcome To Hell!")
+```
+
+You should see this:
+
+```text title="Output" frame="terminal"
+Running main.luau...
+Hello, Welcome To Hell!
+```
+
+So, what's happening here? Well, let's break it down into parts.
+
+### Strings
+
+```luau title="main.luau"
+"Hello, Welcome To Hell!"
+```
+
+This is called a string. Strings are a data type in Luau. Strings in particular
+represents characters, like a sentence. In this case, it's the text we put into
+"print". Strings are denoted by quotation marks.
+
+Try changing the string!
+
+```diff lang="luau" title="main.luau"
+-print("Hello, Welcome To Hell!")
++print("Hello, godmothersfire!")
+```
+
+```text title="Output" frame="terminal"
+Running main.luau...
+Hello, godmothersfire!
+```
+
+Strings can be written in many forms. For example, `'single quotes'` can also be
+used to denote strings.
+
+```luau title="main.luau"
+print('Hello, "godmothersfire"')
+```
+
+Often, you may need to escape some text in a string, such as quotes and
+backslashes:
+
+```luau title="main.luau"
+print('Hello, \'godmothersfire\' Here\'s a \\ backslash!')
+```
+
+Strings that span multiple lines, are called multiline strings, which are
+denoted with `[[square brackets]]` instead of `"quotation marks"`
+
+```luau title="main.luau"
+print([[Hello, godmothersfire!
+I span multiple lines!]])
+```
+
+You can combine multiple strings with the `..` concatenation operator. It's a
+fancy word that means combining strings:
+
+```luau title="main.luau"
+print("Hello, " .. "godmothersfire!")
+```
+
+Alternatively, you can put entire values into strings with string interpolation.
+Denote your strings with `\`backticks\`, and "interpolate" (to insert) values
+with `{curly braces}`:
+
+```luau title="main.luau"
+print(`Hello, {"godmothersfire"}`)
+```
+
+### Functions
+
+```luau title="main.luau"
+print(...)
+```
+
+`print` is what we call a function. Functions are simply named chunks of code.
+We can run functions, which is to call, using parentheses.
+
+We can define our own named functions with the `function() end` pattern. Replace
+your code with this, then run your program:
+
+```luau title="main.luau"
+function greet()
+	print("Hello!")
+end
+
+greet()
+```
+
+Functions can take in parameters, which we can specify when we "call"
+(which is to run) the function, inside its parentheses. Edit your code to
+include a name parameter.
+
+```diff lang="luau" title="main.luau"
+function greet(name)
+-	print("Hello!")
++	print("Hello!", name)
+end
+
+-greet()
++greet("godmothersfire")
+```
+
+You'll see function shorthands like `print "Hello, Welcome To Hell!"` and
+`Mechanic {}` within Welcome To Hell. Luau has what's called syntax sugar, which
+enables cleaner code. In this case, we can omit parentheses for single strings
+(and tables, which we'll go over later):
+
+```luau title="main.luau"
+greet "Hello, Welcome To Hell!"
+```
+
+<Aside type="caution">
+	Inteporlated strings, like <code>\`strings with backticks\`</code>, require
+	parentheses. For now, this is a limitation on Luau.
+</Aside>
+
+Functions are also a data type. This means it can be used like a value. You can
+have functions inside functions, or set functions into a variable.
+
+Wait! But what are variables?
+
+## Variables
+
+TODO

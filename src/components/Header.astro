@@ -7,7 +7,7 @@ import WTHLogo from "@/assets/brand/wth-logo-1x.png";
 
 const LINKS = [
 	{ title: "Home", href: "/" },
-	{ title: "Learn", href: "/getting-started" },
+	{ title: "Get Started", href: "/get-started" },
 	{ title: "Reference", href: "/reference" },
 	{ title: "Blog", href: "/blog" },
 ];
@@ -23,7 +23,12 @@ const CURRENT_LINK =
 >
 	<div class="title-wrapper sl-flex gap-4">
 		<a href="https://welcomestohell.com/" class="h-10 mr-2">
-			<Image class="h-full w-auto" src={WTHLogo} alt="Welcome To Hell" />
+			<Image
+				class="h-full w-auto"
+				src={WTHLogo}
+				alt="Welcome To Hell"
+				loading="eager"
+			/>
 		</a>
 		{
 			LINKS.map((link) => (

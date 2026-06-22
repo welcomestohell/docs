@@ -28,11 +28,15 @@ export default defineConfig({
 				},
 			],
 			sidebar: [
+				{ label: "Get Started", slug: "get-started" },
 				{
-					label: "Guides",
+					label: "Learn",
 					items: [
-						// Each item here is one entry in the navigation menu.
-						{ label: "Getting Started", slug: "getting-started" },
+						{ label: "Luau Tutorial", slug: "learn/luau-tutorial" },
+						{
+							label: "Your Own Mechanics",
+							slug: "learn/your-own-mechanics",
+						},
 					],
 				},
 				{

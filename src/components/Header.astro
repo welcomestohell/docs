@@ -1,0 +1,48 @@
+---
+import LanguageSelect from "@astrojs/starlight/components/LanguageSelect.astro";
+import Search from "@astrojs/starlight/components/Search.astro";
+import { Image } from "astro:assets";
+import ThemeSelect from "@astrojs/starlight/components/ThemeSelect.astro";
+import WTHLogo from "@/assets/brand/wth-logo-1x.png";
+
+const LINKS = [
+	{ title: "Home", href: "/" },
+	{ title: "Learn", href: "/getting-started" },
+	{ title: "Reference", href: "/reference" },
+	{ title: "Blog", href: "/blog" },
+];
+
+const CURRENT_LINK =
+	LINKS.find(({ title, href }) => {
+		return title !== "Home" && Astro.url.pathname.startsWith(href);
+	}) ?? LINKS[0];
+---
+
+<div
+	class="header *:flex *:items-center grid grid-cols-2 justify-center w-full"
+>
+	<div class="title-wrapper sl-flex gap-4">
+		<a href="https://welcomestohell.com/" class="h-10 mr-2">
+			<Image class="h-full w-auto" src={WTHLogo} alt="Welcome To Hell" />
+		</a>
+		{
+			LINKS.map((link) => (
+				<a
+					class:list={[
+						"leading-8 no-underline text-gray-200 hover:text-gray-50 hidden md:inline",
+						link == CURRENT_LINK &&
+							"text-gray-50 underline underline-offset-6 decoration-1 decoration-gray-800",
+					]}
+					href={link.href}
+				>
+					{link.title}
+				</a>
+			))
+		}
+	</div>
+	<div class="hidden md:flex print:hidden shrink-0 gap-4 justify-end">
+		<ThemeSelect />
+		<LanguageSelect />
+		<Search />
+	</div>
+</div>

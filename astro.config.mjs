@@ -6,13 +6,13 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
+	site: "https://docs.welcomestohell.com",
 	integrations: [
 		starlight({
 			title: "Tower Kit",
+			tableOfContents: false,
 			components: {
-				// Header: "./src/components/Header.astro",
-				// PageFrame: "./src/components/PageFrame.astro",
-				SiteTitle: "./src/components/SiteTitle.astro",
+				Header: "./src/components/Header.astro",
 			},
 			favicon: "./src/assets/brand/favicon.ico",
 			logo: {

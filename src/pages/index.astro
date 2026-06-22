@@ -4,6 +4,7 @@ import { Code, LinkButton } from "@astrojs/starlight/components";
 import TowerKit from "@/assets/media/towerkit.png";
 import Fountain from "@/assets/media/fountain.png";
 import PageSection from "@/components/PageSection.astro";
+import { Image } from "astro:assets";
 
 const EXAMPLE_CODE = `
 const Conveyor = std.Mechanic {
@@ -46,8 +47,8 @@ end`;
 		},
 	}}
 >
-	<img
-		src={TowerKit.src}
+	<Image
+		src={TowerKit}
 		alt="Top-down view of Welcome To Hell's Tower Kit"
 		class="towerkit w-full"
 	/>
@@ -97,9 +98,14 @@ end`;
 	</PageSection>
 
 	<div
-		class="flex flex-col items-center justify-center py-32 bg-gray-800 rounded-2xl"
+		class="flex flex-col items-center justify-center py-32 bg-gray-800 rounded-2xl text-center"
 	>
-		<h2>Can we tempt you?</h2>
+		<h2 class="font-black text-4xl leading-8">Can we tempt you?</h2>
+		<p class="leading-6">
+			Welcome To Hell is free open source software.
+			<br />
+			Start creating your best towers today.
+		</p>
 		<LinkButton
 			href="/getting-started"
 			icon="right-arrow"
@@ -112,17 +118,17 @@ end`;
 
 <style>
 	.towerkit {
-		transform: perspective(50rem) rotateX(15deg);
+		transform: perspective(50rem) rotateX(30deg);
 		animation: towerkit-animation linear;
 		animation-timeline: scroll();
 	}
 
 	@keyframes towerkit-animation {
 		0% {
-			transform: perspective(50rem) rotateX(15deg);
+			transform: perspective(50rem) rotateX(30deg);
 		}
 		100% {
-			transform: perspective(50rem) rotateX(0deg);
+			transform: perspective(50rem) rotateX(-20deg);
 		}
 	}
 </style>
